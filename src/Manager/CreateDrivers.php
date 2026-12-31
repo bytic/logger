@@ -184,4 +184,3 @@ trait CreateDrivers
 
     abstract protected function prepareHandler(HandlerInterface $handler, array $config = []): HandlerInterface;
 }
-
