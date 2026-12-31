@@ -133,6 +133,21 @@ trait CreateDrivers
     }
 
     /**
+     * A channel of Symfony's MonologBundle. It needs bytic/application 2.4.
+     */
+    protected function createSymfonyDriver(array|Config $config): LoggerInterface
+    {
+        $channel = $config['channel'] ?? 'app';
+        $id = 'bundles.monolog.logger' . ($channel === 'app' ? '' : '.' . $channel);
+        $container = $this->getContainer();
+        if (!$container->has($id)) {
+            throw new InvalidArgumentException("The channel [{$channel}] of MonologBundle does not exist.");
+        }
+
+        return $container->get($id);
+    }
+
+    /**
      * @param array<string, mixed>|Config $config
      */
     protected function createNewrelicDriver(array|Config $config): Monolog
@@ -169,4 +184,3 @@ trait CreateDrivers
 
     abstract protected function prepareHandler(HandlerInterface $handler, array $config = []): HandlerInterface;
 }
-

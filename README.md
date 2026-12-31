@@ -32,6 +32,24 @@ $container->addServiceProvider(new \Nip\Logger\LoggerServiceProvider());
 
 The provider registers `log` and `Psr\Log\LoggerInterface` into the container.
 
+### Channels of Symfony's MonologBundle
+
+With `symfony/monolog-bundle` and `bytic/application` 2.4, a channel can write to Monolog as set up in
+`config/packages/monolog.yaml`, so that bundles and ByTIC code share the same handlers:
+
+```php
+// config/logging.php
+return [
+    'default' => 'symfony',
+    'channels' => [
+        'symfony' => ['driver' => 'symfony'],
+        'payments' => ['driver' => 'symfony', 'channel' => 'payments'],
+    ],
+];
+```
+
+List your own channels, such as `payments`, under `monolog.channels`.
+
 ---
 
 ## Error Level Routing
