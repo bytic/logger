@@ -29,7 +29,6 @@ class CreateDriversTest extends AbstractTest
 
         static::assertInstanceOf(StreamHandler::class, $handler);
         self::assertFalse($handler->getBubble());
-
     }
 
     public function test_createStackDriver()

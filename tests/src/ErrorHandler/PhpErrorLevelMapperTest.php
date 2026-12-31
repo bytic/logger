@@ -33,19 +33,19 @@ class PhpErrorLevelMapperTest extends TestCase
     public static function provideErrorLevelMappings(): array
     {
         return [
-            'E_WARNING maps to WARNING'         => [\E_WARNING,          LogLevel::WARNING],
-            'E_USER_WARNING maps to WARNING'    => [\E_USER_WARNING,     LogLevel::WARNING],
-            'E_CORE_WARNING maps to WARNING'    => [\E_CORE_WARNING,     LogLevel::WARNING],
-            'E_NOTICE maps to NOTICE'           => [\E_NOTICE,           LogLevel::NOTICE],
-            'E_USER_NOTICE maps to NOTICE'      => [\E_USER_NOTICE,      LogLevel::NOTICE],
-            'E_DEPRECATED maps to INFO'         => [\E_DEPRECATED,       LogLevel::INFO],
-            'E_USER_DEPRECATED maps to INFO'    => [\E_USER_DEPRECATED,  LogLevel::INFO],
-            'E_ERROR maps to ERROR'             => [\E_ERROR,            LogLevel::ERROR],
-            'E_USER_ERROR maps to ERROR'        => [\E_USER_ERROR,       LogLevel::ERROR],
+            'E_WARNING maps to WARNING' => [\E_WARNING,          LogLevel::WARNING],
+            'E_USER_WARNING maps to WARNING' => [\E_USER_WARNING,     LogLevel::WARNING],
+            'E_CORE_WARNING maps to WARNING' => [\E_CORE_WARNING,     LogLevel::WARNING],
+            'E_NOTICE maps to NOTICE' => [\E_NOTICE,           LogLevel::NOTICE],
+            'E_USER_NOTICE maps to NOTICE' => [\E_USER_NOTICE,      LogLevel::NOTICE],
+            'E_DEPRECATED maps to INFO' => [\E_DEPRECATED,       LogLevel::INFO],
+            'E_USER_DEPRECATED maps to INFO' => [\E_USER_DEPRECATED,  LogLevel::INFO],
+            'E_ERROR maps to ERROR' => [\E_ERROR,            LogLevel::ERROR],
+            'E_USER_ERROR maps to ERROR' => [\E_USER_ERROR,       LogLevel::ERROR],
             'E_RECOVERABLE_ERROR maps to ERROR' => [\E_RECOVERABLE_ERROR, LogLevel::ERROR],
-            'E_PARSE maps to CRITICAL'          => [\E_PARSE,            LogLevel::CRITICAL],
-            'E_CORE_ERROR maps to CRITICAL'     => [\E_CORE_ERROR,       LogLevel::CRITICAL],
-            'E_COMPILE_ERROR maps to CRITICAL'  => [\E_COMPILE_ERROR,    LogLevel::CRITICAL],
+            'E_PARSE maps to CRITICAL' => [\E_PARSE,            LogLevel::CRITICAL],
+            'E_CORE_ERROR maps to CRITICAL' => [\E_CORE_ERROR,       LogLevel::CRITICAL],
+            'E_COMPILE_ERROR maps to CRITICAL' => [\E_COMPILE_ERROR,    LogLevel::CRITICAL],
             'E_COMPILE_WARNING maps to WARNING' => [\E_COMPILE_WARNING,  LogLevel::WARNING],
         ];
     }
