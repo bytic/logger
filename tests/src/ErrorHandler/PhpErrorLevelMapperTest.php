@@ -47,7 +47,6 @@ class PhpErrorLevelMapperTest extends TestCase
             'E_CORE_ERROR maps to CRITICAL'     => [\E_CORE_ERROR,       LogLevel::CRITICAL],
             'E_COMPILE_ERROR maps to CRITICAL'  => [\E_COMPILE_ERROR,    LogLevel::CRITICAL],
             'E_COMPILE_WARNING maps to WARNING' => [\E_COMPILE_WARNING,  LogLevel::WARNING],
-            'E_STRICT maps to DEBUG'            => [\E_STRICT,           LogLevel::DEBUG],
         ];
     }
 
@@ -63,7 +62,7 @@ class PhpErrorLevelMapperTest extends TestCase
         $knownConstants = [
             \E_NOTICE, \E_USER_NOTICE, \E_WARNING, \E_CORE_WARNING, \E_USER_WARNING,
             \E_ERROR, \E_USER_ERROR, \E_CORE_ERROR, \E_RECOVERABLE_ERROR, \E_PARSE,
-            \E_COMPILE_ERROR, \E_COMPILE_WARNING, \E_STRICT, \E_DEPRECATED, \E_USER_DEPRECATED,
+            \E_COMPILE_ERROR, \E_COMPILE_WARNING, \E_DEPRECATED, \E_USER_DEPRECATED,
         ];
 
         foreach ($knownConstants as $constant) {

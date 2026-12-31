@@ -44,7 +44,7 @@ trait MonologWrappers
             $config['handler_with'] ?? []
         );
 
-        $handler = $this->getContainer()->make($config['handler'], $with);
+        $handler = $this->makeObject($config['handler'], $with);
 
         return new Monolog(
             $this->parseChannel($config),
@@ -86,7 +86,7 @@ trait MonologWrappers
             $handler->setFormatter($this->formatter());
         } elseif ($config['formatter'] !== 'default') {
             $handler->setFormatter(
-                $this->getContainer()->make($config['formatter'], $config['formatter_with'] ?? [])
+                $this->makeObject($config['formatter'], $config['formatter_with'] ?? [])
             );
         }
 
@@ -103,5 +103,24 @@ trait MonologWrappers
 
         return $formatter;
     }
-}
 
+    /**
+     * Creates a handler or a formatter with the constructor arguments of the configuration, by name. Other services
+     * that it needs come from the container.
+     */
+    private function makeObject(string $class, array $arguments): object
+    {
+        $values = [];
+        foreach ((new \ReflectionClass($class))->getConstructor()?->getParameters() ?? [] as $parameter) {
+            $name = $parameter->getName();
+            $type = $parameter->getType();
+            if (\array_key_exists($name, $arguments)) {
+                $values[$name] = $arguments[$name];
+            } elseif (!$parameter->isOptional() && $type instanceof \ReflectionNamedType && !$type->isBuiltin()) {
+                $values[$name] = $this->getContainer()->get($type->getName());
+            }
+        }
+
+        return new $class(...$values);
+    }
+}
